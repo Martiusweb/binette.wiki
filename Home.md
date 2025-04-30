@@ -13,6 +13,7 @@ I have lots of ideas and very little time, so I'd like to make sure this project
 
 * ID3 tags management
   * Clean ID3 tags
+  * Clean Artwork
 
 * Download management
   * Bandcamp downloads
