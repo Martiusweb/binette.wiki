@@ -20,6 +20,8 @@ I have lots of ideas and very little time, so I'd like to make sure this project
 
 # Designs
 
+* [[Library-Index]]
+
 Architecture Fundamentals:
 
 * Support multiple folders to index.
