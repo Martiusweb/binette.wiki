@@ -13,14 +13,14 @@ Database:
 
 ## Index
 
-The library index is stored in a SQLite database, on disk (se https://sqlite.org/appfileformat.html).
+The library index is stored in a SQLite database, on disk (see https://sqlite.org/appfileformat.html).
 
 ### Tables/objects:
 
 * Root directory: path
 * Track: fingerprint
 * File: path, track id, missing (boolean)
-* History:  operation (enum), timestamp
+* History:  operation (enum), timestamp -- more fields may be required as the parameters of the operation should be included (eg: file path).
 
 ### Schema versions
 
