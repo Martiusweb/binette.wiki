@@ -17,9 +17,10 @@ The library index is stored in a SQLite database, on disk (see https://sqlite.or
 
 ### Tables/objects:
 
-* Root directory: path
-* Track: fingerprint
-* File: path, track id, missing (boolean)
+* Root directory: the root directory is a base path for one or more tracks stored under this root directory. The root directory can change, and that should be acceptable: the track location should always be relative to a root row.
+* File: root id, path, track id, missing (boolean)
+* Track: fingerprint - we might eventually store track metadata in this table, which would be considered SoT metadata.
+  a track represents an unique audio track. The same track can be found in multiple files. The track exists in the database even if it's no longer associated with any file.
 * History:  operation (enum), timestamp -- more fields may be required as the parameters of the operation should be included (eg: file path).
 
 ### Schema versions
@@ -36,7 +37,9 @@ We support migrations to newer versions but not rollbacks.
 
 ## Fingerprint
 
-Currently the fingerprint will be a hash of the file itself, including metadata. Eventually, we would like the fingerprint to be based on the audio content of the file, and allow to detect inconsistent metadata.
+Currently the fingerprint will be a hash of the file itself, including metadata. Eventually, we would like the fingerprint to be based on the audio content of the file, and allow to match files even if the metadata is inconsistent.
+
+A fingerprint should always be paired with an identifier of the fingerprint algorithm used, so that we maintain backward compatibility (eg: fingerprint of a deleted file can't be recomputed, but the item may still be in the database, constructed from an older version). 
 
 ### Identifying vs non identifying metadata
 
