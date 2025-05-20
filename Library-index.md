@@ -17,11 +17,11 @@ The library index is stored in a SQLite database, on disk (see https://sqlite.or
 
 ### Tables/objects:
 
-* Root directory: the root directory is a base path for one or more tracks stored under this root directory. The root directory can change, and that should be acceptable: the track location should always be relative to a root row.
-* File: root id, path, track id, missing (boolean)
-* Track: fingerprint - we might eventually store track metadata in this table, which would be considered SoT metadata.
+* _Root directory_: the root directory is a base path for one or more tracks stored under this root directory. The root directory can change, and that should be acceptable: the track location should always be relative to a root row.
+* _File_: root id, path, track id, missing (boolean)
+* _Track_: fingerprint - we might eventually store track metadata in this table, which would be considered SoT metadata.
   a track represents an unique audio track. The same track can be found in multiple files. The track exists in the database even if it's no longer associated with any file.
-* History:  operation (enum), timestamp -- more fields may be required as the parameters of the operation should be included (eg: file path).
+* _History_:  operation (enum), timestamp -- more fields may be required as the parameters of the operation should be included (eg: file path).
 
 ### Schema versions
 
@@ -49,3 +49,11 @@ Identifying (should be identical for two tracks with same audio fingerprint):
 Never identifying (can differ between to files with same audio fingerprint):
 * comments
 * missing values (empty/null tags)
+
+## Implementation hints
+
+In rust, tables match objects implementing a `Persist` trait (name can change), providing minimal CRUD methods. functions or methods to retrieve a collection of objects are not part of a common trait (or at least, not the `Persist` one).
+
+Questions:
+
+* How do objects implementing the trait access the connection to the file? Can we provide access to SQL methods only to objects implementing the trait? Alternatively, we make access to the connection mod or crate public only.
